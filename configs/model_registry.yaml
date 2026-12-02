@@ -63,3 +63,18 @@ models:
     gpus: 1
     min_vram_gb: 24
     max_model_len: 8192
+
+  # User/maintainer-approved encoder snapshot; smoke-tested on RTX A5000.
+  # Training/scalar encoding, not a vLLM generation endpoint.
+  # 24GB is the tested configuration; cap256/microbatch4 peaked at3.15GB.
+  modernbert_base:
+    repo_id: answerdotai/ModernBERT-base
+    revision: 8949b909ec900327062f0ebf497f51aef5e6f0c8
+    local_dir_name: answerdotai--ModernBERT-base--8949b909ec900327062f0ebf497f51aef5e6f0c8
+    shared_path: /workspace/hot-cache/models/answerdotai--ModernBERT-base--8949b909ec900327062f0ebf497f51aef5e6f0c8
+    served_model_name: ModernBERT-base
+    tensor_parallel_size: 1
+    gpus: 1
+    min_vram_gb: 24
+    max_model_len: 256
+    gated: false
